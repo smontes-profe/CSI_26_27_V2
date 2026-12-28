@@ -3,9 +3,11 @@ import { TaskItem } from "./TaskItem"
 
 type TaskListProps = {
   tasks: Task[]
+  onToggleTask: (id: number) => void
+  onDeleteTask: (id: number) => void
 }
 
-export function TaskList({ tasks }: TaskListProps) {
+export function TaskList({ tasks, onToggleTask, onDeleteTask }: TaskListProps) {
   if (tasks.length === 0) {
     return (
       // rounded-lg: esquinas redondeadas; border y border-slate-200: borde gris claro;
@@ -22,13 +24,18 @@ export function TaskList({ tasks }: TaskListProps) {
       {/* mb-3: separa el aviso de la lista; text-sm: texto pequeño;
           dark: adapta el color al tema oscuro. */}
       <p id="task-list-help" className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
-        Las tareas pendientes se podrán completar más adelante. Por ahora, pulsarlas no realiza ninguna acción.
+        Pulsa una tarea para cambiar su estado o usa la papelera para eliminarla.
       </p>
       {/* grid: activa la cuadrícula; grid-cols-1: una columna por defecto;
           lg:grid-cols-2: dos columnas desde 1024 px; gap-3: separación de 0,75 rem. */}
       <ul className="grid grid-cols-1 lg:grid-cols-2 gap-3" aria-describedby="task-list-help">
         {tasks.map((task) => (
-          <TaskItem key={task.id} task={task} />
+          <TaskItem
+            key={task.id}
+            task={task}
+            onToggleTask={onToggleTask}
+            onDeleteTask={onDeleteTask}
+          />
         ))}
       </ul>
     </>
