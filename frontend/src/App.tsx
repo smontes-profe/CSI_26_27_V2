@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { AppHeader } from "./components/AppHeader";
+import { TaskForm } from "./components/TaskForm";
 import { TaskList } from "./components/TaskList";
 import { TaskStats } from "./components/TaskStats";
-import { tasks as initialTasks, type Task } from "./data/tasks";
+import { getNextTaskId, tasks as initialTasks, type Task } from "./data/tasks";
 
 function App() {
   // App comparte la misma colección con la lista y las estadísticas.
-  const [tasks] = useState<Task[]>(initialTasks);
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+
+  function addTask(text: string) {
+    setTasks((currentTasks) => [
+      ...currentTasks,
+      { id: getNextTaskId(currentTasks), text, completed: false },
+    ]);
+  }
 
   return (
     // container: limita el ancho según la pantalla; mx-auto: centra el contenedor;
@@ -23,6 +31,7 @@ function App() {
           <AppHeader />
           {/* Stats */}
           <TaskStats tasks={tasks} />
+          <TaskForm onAddTask={addTask} />
           <TaskList tasks={tasks} />
         </div>
       </div>
