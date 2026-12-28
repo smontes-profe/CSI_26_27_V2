@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { AppHeader } from "./components/AppHeader";
 import { TaskList } from "./components/TaskList";
 import { TaskStats } from "./components/TaskStats";
-import { tasks } from "./data/tasks";
+import { tasks as initialTasks, type Task } from "./data/tasks";
 
 function App() {
+  // App comparte la misma colección con la lista y las estadísticas.
+  const [tasks] = useState<Task[]>(initialTasks);
+
   return (
     // container: limita el ancho según la pantalla; mx-auto: centra el contenedor;
     // min-h-screen: altura mínima de una pantalla; p-pagina: usa el espaciado del tema;

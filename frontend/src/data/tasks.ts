@@ -14,3 +14,9 @@ export const tasks: Task[] = [
   { id: 7, text: "Revisar la semántica HTML", completed: true },
   { id: 8, text: "Preparar la entrega de la actividad", completed: false },
 ]
+
+export function getNextTaskId(currentTasks: Task[]): number {
+  // Se busca el mayor identificador actual sin modificar la colección.
+  const highestId = currentTasks.reduce((maxId, task) => Math.max(maxId, task.id), 0)
+  return highestId + 1
+}
