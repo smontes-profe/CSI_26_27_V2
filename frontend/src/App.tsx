@@ -16,6 +16,18 @@ function App() {
     ]);
   }
 
+  function toggleTask(id: number) {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
+    );
+  }
+
+  function deleteTask(id: number) {
+    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id));
+  }
+
   return (
     // container: limita el ancho según la pantalla; mx-auto: centra el contenedor;
     // min-h-screen: altura mínima de una pantalla; p-pagina: usa el espaciado del tema;
@@ -32,7 +44,7 @@ function App() {
           {/* Stats */}
           <TaskStats tasks={tasks} />
           <TaskForm onAddTask={addTask} />
-          <TaskList tasks={tasks} />
+          <TaskList tasks={tasks} onToggleTask={toggleTask} onDeleteTask={deleteTask} />
         </div>
       </div>
     </main>
