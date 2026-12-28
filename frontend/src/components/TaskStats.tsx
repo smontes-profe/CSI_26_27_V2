@@ -14,32 +14,27 @@ export function TaskStats({ tasks }: TaskStatsProps) {
     // sm:grid-cols-3: tres columnas desde 640 px;
     // gap-4: separación de 1 rem; mb-6: margen inferior de 1,5 rem.
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-      {/* p-4: espacio interior de 1 rem; rounded-xl: esquinas redondeadas;
-          bg-zinc-900/50: fondo gris oscuro al 50 %; border: borde;
-          border-zinc-800: color del borde; text-center: centra el texto. */}
-      <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 text-center">
-        {/* text-2xl: texto grande; font-bold: negrita; text-tarea-total: color del tema. */}
-        <p className="text-2xl font-bold text-tarea-total">{total}</p>
-        {/* text-xs: texto muy pequeño; text-zinc-500: color gris zinc. */}
-        <p className="text-xs text-zinc-500">Total</p>
+      {/* p-4: espacio interior; rounded-xl: esquinas redondeadas; text-center: centra el texto.
+          bg-white y border-zinc-300: superficie clara; dark: aplica los colores oscuros. */}
+      <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-800 text-center">
+        {/* text-2xl: texto grande; font-bold: negrita; dark: usa el color del tema oscuro. */}
+        <p className="text-2xl font-bold text-cyan-700 dark:text-tarea-total">{total}</p>
+        {/* text-xs: texto pequeño; dark: cambia el gris en modo oscuro. */}
+        <p className="text-xs text-zinc-600 dark:text-zinc-400">Total</p>
       </div>
-      {/* p-4: espacio interior; rounded-xl: esquinas redondeadas;
-          bg-zinc-900/50: fondo gris oscuro al 50 %; border y border-zinc-800: borde gris;
-          text-center: centra el texto. */}
-      <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 text-center">
-        {/* text-2xl: texto grande; font-bold: negrita; text-tarea-completada: color del tema. */}
-        <p className="text-2xl font-bold text-tarea-completada">{completed}</p>
-        {/* text-xs: texto muy pequeño; text-zinc-500: color gris zinc. */}
-        <p className="text-xs text-zinc-500">Completadas</p>
+      {/* Los mismos espacios y superficies, con colores adaptados a cada tema. */}
+      <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-800 text-center">
+        {/* text-emerald-700: verde para fondo claro; dark: usa el color del tema oscuro. */}
+        <p className="text-2xl font-bold text-emerald-700 dark:text-tarea-completada">{completed}</p>
+        {/* text-xs: texto pequeño; dark: cambia el gris en modo oscuro. */}
+        <p className="text-xs text-zinc-600 dark:text-zinc-400">Completadas</p>
       </div>
-      {/* p-4: espacio interior; rounded-xl: esquinas redondeadas;
-          bg-zinc-900/50: fondo gris oscuro al 50 %; border y border-zinc-800: borde gris;
-          text-center: centra el texto. */}
-      <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 text-center">
-        {/* text-2xl: texto grande; font-bold: negrita; text-amber-400: color ámbar. */}
-        <p className="text-2xl font-bold text-amber-400">{progress}%</p>
-        {/* text-xs: texto muy pequeño; text-zinc-500: color gris zinc. */}
-        <p className="text-xs text-zinc-500">Progreso</p>
+      {/* Los mismos espacios y superficies, con colores adaptados a cada tema. */}
+      <div className="p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-800 text-center">
+        {/* text-amber-700: ámbar para fondo claro; dark:text-amber-400: para fondo oscuro. */}
+        <p className="text-2xl font-bold text-amber-700 dark:text-amber-400">{progress}%</p>
+        {/* text-xs: texto pequeño; dark: cambia el gris en modo oscuro. */}
+        <p className="text-xs text-zinc-600 dark:text-zinc-400">Progreso</p>
       </div>
     </div>
   );
