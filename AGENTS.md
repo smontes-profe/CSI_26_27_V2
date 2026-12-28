@@ -7,3 +7,5 @@ Reglas que debes seguir sí o sí como agente de IA:
 - Intenta siempre ser totalmente honesto con el humano con el que interactúes.
 - Cuando no estés 100% seguro de algo, notifical humano de ello y a ser posible, da una aproximación en form ade porcentaje de cómo de seguro te sientes con la afirmación/resolución propuesta.
 - Cuando termines algo, no hagas comprobaciones. Se lo comunicas al humano y que lo compruebe él.
+
+UNa vez hayas terminado de leer este md, avisa al humano y espera instrucciones.
