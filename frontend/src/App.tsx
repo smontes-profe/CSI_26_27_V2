@@ -5,11 +5,13 @@ import { tasks } from "./data/tasks";
 
 function App() {
   return (
-    // min-h-screen: altura mínima de una pantalla; flex: activa Flexbox;
-    // justify-center: centra los elementos horizontalmente; p-6: espacio interior de 1,5 rem.
-    <div className="min-h-screen flex justify-center p-6">
-      {/* w-full: ocupa el ancho disponible; max-w-md: limita el ancho a 28 rem. */}
-      <div className="w-full max-w-md">
+    // container: limita el ancho según la pantalla; mx-auto: centra el contenedor;
+    // min-h-screen: altura mínima de una pantalla; p-pagina: usa el espaciado del tema;
+    // font-tareas: aplica la familia tipográfica definida en el tema.
+    <main className="container mx-auto min-h-screen p-pagina font-tareas">
+      {/* w-full: ocupa el ancho disponible; max-w-md: limita el ancho a 28 rem;
+          mx-auto: centra el contenido dentro del contenedor. */}
+      <div className="w-full max-w-md mx-auto">
         {/* relative: establece una referencia para posibles elementos con posición absoluta. */}
         <div className="relative">
           {/* Header */}
@@ -19,7 +21,7 @@ function App() {
           <TaskList tasks={tasks} />
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

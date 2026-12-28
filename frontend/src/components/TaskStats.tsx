@@ -17,8 +17,8 @@ export function TaskStats({ tasks }: TaskStatsProps) {
           bg-zinc-900/50: fondo gris oscuro al 50 %; border: borde;
           border-zinc-800: color del borde; text-center: centra el texto. */}
       <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 text-center">
-        {/* text-2xl: texto grande; font-bold: negrita; text-cyan-400: color cian. */}
-        <p className="text-2xl font-bold text-cyan-400">{total}</p>
+        {/* text-2xl: texto grande; font-bold: negrita; text-tarea-total: color del tema. */}
+        <p className="text-2xl font-bold text-tarea-total">{total}</p>
         {/* text-xs: texto muy pequeño; text-zinc-500: color gris zinc. */}
         <p className="text-xs text-zinc-500">Total</p>
       </div>
@@ -26,8 +26,8 @@ export function TaskStats({ tasks }: TaskStatsProps) {
           bg-zinc-900/50: fondo gris oscuro al 50 %; border y border-zinc-800: borde gris;
           text-center: centra el texto. */}
       <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 text-center">
-        {/* text-2xl: texto grande; font-bold: negrita; text-emerald-400: color verde. */}
-        <p className="text-2xl font-bold text-emerald-400">{completed}</p>
+        {/* text-2xl: texto grande; font-bold: negrita; text-tarea-completada: color del tema. */}
+        <p className="text-2xl font-bold text-tarea-completada">{completed}</p>
         {/* text-xs: texto muy pequeño; text-zinc-500: color gris zinc. */}
         <p className="text-xs text-zinc-500">Completadas</p>
       </div>

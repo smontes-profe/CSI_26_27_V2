@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --color-tarea-total: #22d3ee;
+  --color-tarea-completada: #34d399;
+  --font-tareas: system-ui, "Segoe UI", Roboto, sans-serif;
+  --spacing-pagina: 1.5rem;
+}
+
+/* Tailwind aplica box-sizing: border-box: el ancho y el alto incluyen
+   el contenido, el padding y el borde, pero no el margen. */
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
