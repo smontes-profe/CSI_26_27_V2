@@ -9,9 +9,10 @@ function App() {
     // min-h-screen: altura mínima de una pantalla; p-pagina: usa el espaciado del tema;
     // font-tareas: aplica la familia tipográfica definida en el tema.
     <main className="container mx-auto min-h-screen p-pagina font-tareas">
-      {/* w-full: ocupa el ancho disponible; max-w-md: limita el ancho a 28 rem;
+      {/* w-full: ocupa el ancho disponible; max-w-md: limita el ancho en móvil;
+          md:max-w-2xl y lg:max-w-4xl amplían el espacio en tablet y escritorio;
           mx-auto: centra el contenido dentro del contenedor. */}
-      <div className="w-full max-w-md mx-auto">
+      <div className="w-full max-w-md md:max-w-2xl lg:max-w-4xl mx-auto">
         {/* relative: establece una referencia para posibles elementos con posición absoluta. */}
         <div className="relative">
           {/* Header */}

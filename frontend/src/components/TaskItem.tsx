@@ -11,11 +11,13 @@ export function TaskItem({ task }: TaskItemProps) {
     // rounded-lg: esquinas redondeadas; border: borde; border-zinc-800: borde gris oscuro;
     // bg-zinc-900/50: fondo gris oscuro al 50 %; px-4 y py-3: espacio interior horizontal y vertical.
     <li className="flex items-center justify-between gap-4 rounded-lg border bg-zinc-900/50 border-zinc-800 px-4 py-3">
-      {/* flex-1: ocupa el espacio disponible; text-left: alinea el texto a la izquierda.
+      {/* flex-1: ocupa el espacio disponible; min-w-0: permite reducir su ancho;
+          wrap-anywhere: divide palabras largas si es necesario;
+          text-left: alinea el texto a la izquierda.
           Si está completada, text-zinc-500 la pone gris y line-through la tacha;
           si no, text-white la pone blanca. */}
       <span
-        className={`flex-1 text-left ${task.completed ? "text-zinc-500 line-through" : "text-white"}`}
+        className={`flex-1 min-w-0 wrap-anywhere text-left ${task.completed ? "text-zinc-500 line-through" : "text-white"}`}
       >
         {task.text}
       </span>

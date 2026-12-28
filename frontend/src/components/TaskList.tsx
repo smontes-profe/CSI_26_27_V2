@@ -18,9 +18,9 @@ export function TaskList({ tasks }: TaskListProps) {
   }
 
   return (
-    // flex: activa Flexbox; flex-col: coloca las tareas en columna;
-    // gap-3: deja 0,75 rem entre ellas.
-    <ul className="flex flex-col gap-3">
+    // grid: activa la cuadrícula; grid-cols-1: una columna por defecto;
+    // lg:grid-cols-2: dos columnas desde 1024 px; gap-3: separación de 0,75 rem.
+    <ul className="grid grid-cols-1 lg:grid-cols-2 gap-3">
       {tasks.map((task) => (
         <TaskItem key={task.id} task={task} />
       ))}

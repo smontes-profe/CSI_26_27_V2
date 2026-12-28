@@ -10,9 +10,10 @@ export function TaskStats({ tasks }: TaskStatsProps) {
   const progress = total === 0 ? 0 : Math.round((completed / total) * 100);
 
   return (
-    // grid: activa la cuadrícula; grid-cols-3: crea tres columnas iguales;
+    // grid: activa la cuadrícula; grid-cols-1: una columna en móvil;
+    // sm:grid-cols-3: tres columnas desde 640 px;
     // gap-4: separación de 1 rem; mb-6: margen inferior de 1,5 rem.
-    <div className="grid grid-cols-3 gap-4 mb-6">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
       {/* p-4: espacio interior de 1 rem; rounded-xl: esquinas redondeadas;
           bg-zinc-900/50: fondo gris oscuro al 50 %; border: borde;
           border-zinc-800: color del borde; text-center: centra el texto. */}
