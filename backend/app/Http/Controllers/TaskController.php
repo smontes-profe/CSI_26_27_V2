@@ -11,15 +11,23 @@ use App\Models\Task;
 // Declara la clase TaskController y hereda de la clase base Controller.
 class TaskController extends Controller
 {
-    // Devuelve la lista completa de tareas al recibir una petición (Porque así la hemos mapeado en la api)
+    // Al tener en nuestra API: Route::get('/tasks', [TaskController::class, 'index']);
+    // cuando el endpoint es "/tasks" sin nada más y por GET, 
+    // el enrutador ve que tiene que llamar al método index del controlador de nuestro endpoint (TaskController)
     public function index()
     {
-        // Consulta todas las tareas y las convierte en una respuesta JSON.
+        // Task::all() es el equivalente a hacer un "SELECT * FROM tasks"
+        // la función "json" recibe varios parámetros, en ete caso solo usamos el primero que serían los datos
+        // y los convierte en un json
         return response()->json(Task::all());
-        //Task::all() es el equivalente a hacer un "SELECT * FROM tasks"
     }
 
-    // Recibe una tarea encontrada por Laravel y la prepara para responder.
+    // Al tener en nuestra API: Route::get('/tasks/{task}', [TaskController::class, 'show']);
+    // cuando pasamos "tasks/ID" el enrutador:
+    // 1. Entiende que tiene que llamar al método "show" del controlador TaskController
+    // 2. Como estamos trabajando con el modelo Task, busca la instancia de Task con el id que llega en la URL
+    // 3. Le pasa la instancia encontrada al método show.
+
     public function show(Task $task)
     {
         // Convierte la tarea recibida en JSON y la devuelve al cliente.
@@ -69,5 +77,22 @@ class TaskController extends Controller
         //el primer parámetro de la función json serían los datos (la tarea que acabamos de insertar)
         //el segundo parámetro, el status (en este caso, 201) 
         return response()->json($task, 201);
+    }
+
+    //  Resuelve PUT y equivale al UPDATE. Recive la request y la Task que queremos actualizar
+    //
+    public function update(Request $request, Task $task)
+    {
+        //Volvemos a usar la función para validar por si acaso
+        $datos = $this->validarTarea($request, true);
+
+        //esta parte es casi idéntica a la del store, solo que no creamos una nueva Task, 
+        // la recibimos como param
+        $task->text = $datos['text'];
+        $task->completed = $datos['completed'];
+        $task->save();
+
+        //esta vez, en el json solo devolvemos la tarea
+        return response()->json($task);
     }
 }
