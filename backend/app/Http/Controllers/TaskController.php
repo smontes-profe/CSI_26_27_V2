@@ -80,7 +80,6 @@ class TaskController extends Controller
     }
 
     //  Resuelve PUT y equivale al UPDATE. Recive la request y la Task que queremos actualizar
-    //
     public function update(Request $request, Task $task)
     {
         //Volvemos a usar la función para validar por si acaso
@@ -94,5 +93,15 @@ class TaskController extends Controller
 
         //esta vez, en el json solo devolvemos la tarea
         return response()->json($task);
+    }
+
+    //y ya solo nos queda el DELETE. SI habéis comprendido lo anterior, esto no necesita explicación
+    public function destroy(Task $task)
+    {
+        $task->delete();
+
+        // Bueno, quizá esta parte sí: noContent(), simplemente devuelve un response sin contenido
+        // (con su status 204, y sus headers, para no tener que montarlo mano)
+        return response()->noContent();
     }
 }
